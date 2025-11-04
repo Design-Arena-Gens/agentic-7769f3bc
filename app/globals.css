@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Theme tokens */
+:root {
+  /* Core brand token */
+  --primary: #FF5A5F; /* main accent */
+
+  /* Semantic palette (no other hex values used) */
+  --background: color-mix(in srgb, white 98%, var(--primary) 2%);
+  --surface: color-mix(in srgb, white 96%, var(--primary) 4%);
+  --secondary: color-mix(in srgb, var(--primary) 20%, white);
+  --accent: color-mix(in srgb, var(--primary) 15%, black);
+  --neutral: color-mix(in srgb, black 60%, var(--primary) 40%);
+
+  /* Shape + elevation */
+  --radius: 14px;
+  --shadow: 0 10px 24px -8px color-mix(in srgb, var(--primary) 25%, black 15%);
+}
+
+@theme inline {
+  /* Colors */
+  --color-primary: var(--primary);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-neutral: var(--neutral);
+
+  /* Typography */
+  --font-sans: var(--font-ui, ui-sans-serif);
+  --font-mono: var(--font-mono, ui-monospace);
+
+  /* Radii */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: color-mix(in srgb, black 92%, var(--primary) 8%);
+    --surface: color-mix(in srgb, black 88%, var(--primary) 12%);
+    --secondary: color-mix(in srgb, var(--primary) 25%, black);
+    --accent: color-mix(in srgb, var(--primary) 30%, white);
+    --neutral: color-mix(in srgb, white 70%, var(--primary) 30%);
+  }
+}
+
+/* Base styles */
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--color-neutral);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilities */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.logo-font {
+  font-family: "Tutano cc v2", var(--font-sans);
+}
+
+.touch-safe {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.container-px {
+  padding-left: clamp(12px, 4vw, 24px);
+  padding-right: clamp(12px, 4vw, 24px);
+}
